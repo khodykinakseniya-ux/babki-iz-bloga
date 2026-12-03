@@ -1,11 +1,12 @@
 import { config } from './config.js';
 
-const validUrl = value => { try { return new URL(value, location.origin).protocol === 'https:'; } catch { return false; } };
+
 const notice = document.querySelector('#notice');
-document.querySelectorAll('.payment').forEach(button => button.addEventListener('click', () => {
-  if (validUrl(config.paymentUrl)) location.assign(config.paymentUrl);
-  else notice.showModal();
-}));
+document.querySelectorAll('.payment').forEach(button => {
+  button.disabled = true;
+  button.setAttribute('aria-disabled', 'true');
+  button.textContent = 'Продажи закрыты';
+});
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
@@ -35,7 +36,7 @@ if (config.contactEmail) {
   document.querySelector('#business').append(document.createElement('br'), contact);
 }
 document.querySelectorAll('.legal-note').forEach(note => {
-  note.append('Оплачивая участие, вы соглашаетесь с ', makeLegalLink('офертой', config.offerUrl), ' и ', makeLegalLink('политикой конфиденциальности', config.privacyUrl), '.');
+  note.textContent = 'Продажи закрыты. Оплата недоступна.';
 });
 const track = document.querySelector('.review-track');
 const lightbox = document.querySelector('#lightbox');
