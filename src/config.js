@@ -1,7 +1,7 @@
 // Only real assets and verified destination URLs belong here.
 const assets = `${import.meta.env.BASE_URL}assets/`;
 export const config = {
-  paymentUrl: 'https://payform.ru/aecRmSc/',
+  paymentUrl: '',
   offerUrl: `${import.meta.env.BASE_URL}legal/offer.html`,
   privacyUrl: `${import.meta.env.BASE_URL}legal/privacy.html`,
   businessDetails: 'ИП Мнацаканян Надежда Сергеевна · ИНН 380124809330 · ОГРНИП 316237500078351',
